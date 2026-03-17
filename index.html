@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <form id="form">
+        <button type="submit">Get Walk-in Jobs</button>
+    </form>
+
+    <script>
+        async function sendMail() {
+            try {
+                const res = await fetch("http://localhost:3000/jobs");
+                const data = await res.json();
+
+                const formData = new FormData();
+                formData.append("access_key", "35c8ac13-341e-4adc-9df1-6a025014054a");
+                formData.append("name", "Walk-in Bot");
+                formData.append("email", "your-email@gmail.com");
+                formData.append("subject", "Chennai Walk-in Jobs Update");
+                formData.append("message", data.result);
+
+                const response = await fetch("https://api.web3forms.com/submit", {
+                    method: "POST",
+                    body: formData
+                });
+
+                const result = await response.json();
+                console.log("Auto send:", result);
+
+            } catch (err) {
+                console.error(err);
+            }
+        }
+
+        // 🔥 run once
+        sendMail();
+
+        // 🔥 every 10 hours
+        setInterval(sendMail, 10 * 60 * 60 * 1000);
+    </script>
+
+</body>
+
+</html>
