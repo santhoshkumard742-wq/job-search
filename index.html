@@ -15,7 +15,7 @@
     <script>
         async function sendMail() {
             try {
-                const res = await fetch("http://localhost:3000/jobs");
+                const res = await fetch("https://job-search-t0vj.onrender.com/jobs");
                 const data = await res.json();
 
                 const formData = new FormData();
